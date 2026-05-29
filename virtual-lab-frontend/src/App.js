@@ -8,8 +8,7 @@ import PhysicsCanvas from './PhysicsCanvas';
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [bodyCount, setBodyCount] = useState(0); 
-  const [boxBounciness, setBoxBounciness] = useState(0.6);
-  const [telemetryHeight, setTelemetryHeight] = useState(0);
+const [boxBounciness] = useState(0.6);  const [telemetryHeight, setTelemetryHeight] = useState(0);
   
   const [kp, setKp] = useState(0.05);
   const [ki, setKi] = useState(0.001); 
