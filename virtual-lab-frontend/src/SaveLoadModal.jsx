@@ -1,5 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
-
+import { useState, useEffect, useCallback } from "react";
 const T = {
   navy:       "#020B18",
   panel:      "#061526",
@@ -182,7 +181,7 @@ function SaveTab({ serverUrl, onSave, bodyCount, simParams, onSuccess }) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: name.trim(), description: desc.trim(), tags: tags.split(","), thumbnail, simParams, timestamp: Date.now() }),
       });
-      const json = await res.json();
+      await res.json();
       if (!res.ok) throw new Error("Save failed");
       setStatus({ type: "success", message: "Saved!" });
       onSuccess?.();
@@ -202,8 +201,7 @@ function SaveTab({ serverUrl, onSave, bodyCount, simParams, onSuccess }) {
 
 function LoadTab({ serverUrl, onLoad }) {
   const [templates, setTemplates] = useState([]);
-  const [loadingId, setLoadingId] = useState(null);
-
+const [loadingId] = useState(null);
   const fetchTemplates = useCallback(async () => {
     const res = await fetch(`${serverUrl}/api/templates`);
     const json = await res.json();
